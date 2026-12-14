@@ -1,8 +1,5 @@
 
 
-<p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.texturecraft.png" width="128" height="128" alt="Decode Texture icon: an engraved zebra on a copper tile">
-</p>
 
 <h1 align="center">Decode Texture</h1>
 
