@@ -116,7 +116,7 @@ pub const CATALOG: &[Item] = &[
     sep("Help"),
     #[cfg(not(target_arch = "wasm32"))]
     it("Help", "Check for Updates", "ui.help.checkForUpdates", None),
-    it("Help", "About TextureCraft", "ui.about", None),
+    it("Help", "About Decode Texture", "ui.about", None),
 ];
 
 /// Ids the shell handles itself.
