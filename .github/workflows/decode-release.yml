@@ -1,0 +1,43 @@
+name: Decode Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x86_64
+            bin: texturecraft
+            out: decode-texture
+          - os: windows-latest
+            target: windows-x64
+            bin: texturecraft.exe
+            out: decode-texture.exe
+          - os: macos-latest
+            target: macos-arm64
+            bin: texturecraft
+            out: decode-texture
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libasound2-dev libudev-dev libdbus-1-dev libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --locked -p texturecraft
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist/decode-texture
+          cp "target/release/${{ matrix.bin }}" "dist/decode-texture/${{ matrix.out }}"
+          cp README.md LICENSE-APACHE LICENSE-MIT NOTICE dist/decode-texture/ 2>/dev/null || true
+          cd dist && tar -czf "decode-texture-${{ matrix.target }}.tar.gz" decode-texture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decode-texture-${{ matrix.target }}
+          path: dist/decode-texture-${{ matrix.target }}.tar.gz
