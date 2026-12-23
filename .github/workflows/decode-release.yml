@@ -9,8 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            target: linux-x86_64
+          - os: ubuntu-22.04
+            target: linux-22.04
             bin: texturecraft
             out: decode-texture
           - os: windows-latest
