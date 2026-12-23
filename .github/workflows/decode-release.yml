@@ -10,7 +10,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-22.04
-            target: linux-22.04
+            target: linux-x86_64
             bin: texturecraft
             out: decode-texture
           - os: windows-latest
